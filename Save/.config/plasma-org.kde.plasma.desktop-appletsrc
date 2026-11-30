@@ -107,4 +107,4 @@ knownItems=org.kde.plasma.keyboardlayout,org.kde.plasma.battery,org.kde.plasma.c
 
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=desktop:/google-chrome.desktop,0,desktop:/steam.desktop,0,desktop:/BlobeVM.txt,0,desktop:/minecraft-launcher.desktop,0
+screenMapping=desktop:/BlobeVM.txt,0,desktop:/minecraft-launcher.desktop,0,desktop:/steam.desktop,0,desktop:/google-chrome.desktop,0
