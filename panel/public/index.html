@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bot Hosting Panel</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Auth view -->
+    <section id="auth-view" class="auth-wrap">
+      <div class="card auth-card">
+        <h1>Bot Hosting Panel</h1>
+        <p class="sub">Self-hosted · Pterodactyl-style</p>
+        <div class="tabs">
+          <button class="tab active" data-mode="login">Login</button>
+          <button class="tab" data-mode="register">Register</button>
+        </div>
+        <form id="auth-form">
+          <label>Username<input id="username" autocomplete="username" required /></label>
+          <label>Password<input id="password" type="password" autocomplete="current-password" required /></label>
+          <button class="btn primary" type="submit" id="auth-submit">Login</button>
+          <p class="err" id="auth-err"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard view -->
+    <section id="dash-view" class="hidden">
+      <header class="topbar">
+        <div class="brand">⚙️ Bot Hosting Panel</div>
+        <div class="user">
+          <span id="who"></span>
+          <button class="btn ghost" id="logout">Logout</button>
+        </div>
+      </header>
+
+      <main class="dash">
+        <div class="dash-head">
+          <h2>Your bots</h2>
+          <button class="btn primary" id="new-bot">+ New bot</button>
+        </div>
+        <div id="bot-grid" class="bot-grid"></div>
+        <p id="empty" class="empty hidden">No bots yet. Create your first one.</p>
+      </main>
+    </section>
+
+    <!-- Create bot modal -->
+    <div id="modal" class="modal hidden">
+      <div class="card modal-card">
+        <h3>Create a bot</h3>
+        <form id="bot-form">
+          <label>Name<input id="b-name" required placeholder="my-discord-bot" /></label>
+          <label>Git repo URL <span class="hint">(optional)</span>
+            <input id="b-repo" placeholder="https://github.com/you/bot.git" /></label>
+          <label>Start command<input id="b-cmd" required placeholder="npm start" /></label>
+          <label>Environment variables <span class="hint">(JSON, optional)</span>
+            <textarea id="b-env" rows="3" placeholder='{"DISCORD_TOKEN":"..."}'></textarea></label>
+          <label class="row"><input type="checkbox" id="b-auto" checked /> Auto-restart on crash</label>
+          <div class="modal-actions">
+            <button type="button" class="btn ghost" id="cancel-bot">Cancel</button>
+            <button type="submit" class="btn primary">Create</button>
+          </div>
+          <p class="err" id="bot-err"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Logs drawer -->
+    <div id="logs" class="logs hidden">
+      <div class="logs-head">
+        <strong id="logs-title">Logs</strong>
+        <div>
+          <span id="logs-status" class="pill">stopped</span>
+          <button class="btn ghost" id="logs-close">Close</button>
+        </div>
+      </div>
+      <pre id="logs-body"></pre>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

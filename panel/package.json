@@ -1,0 +1,19 @@
+{
+  "name": "bot-hosting-panel",
+  "version": "0.1.0",
+  "description": "Self-hosted Pterodactyl-style panel to run and manage Discord/bot processes.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "express-session": "^1.18.1"
+  },
+  "license": "MIT"
+}
