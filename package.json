@@ -1,0 +1,21 @@
+{
+  "name": "free-discord-bot",
+  "version": "1.0.0",
+  "description": "A free, always-on Discord bot starter (discord.js v14) with deploy configs for Render, Railway, Fly.io and Replit.",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy-commands": "node src/deploy-commands.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  },
+  "license": "MIT"
+}
