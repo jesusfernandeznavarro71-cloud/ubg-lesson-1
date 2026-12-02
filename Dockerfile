@@ -9,7 +9,8 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 RUN curl -sL -o /tmp/kasmvnc.deb "https://github.com/kasmtech/KasmVNC/releases/download/v1.5.2/kasmvncserver_debian_bookworm_1.5.2_amd64.deb" \
-    && apt-get install -y /tmp/kasmvnc.deb && rm /tmp/kasmvnc.deb
+    && dpkg -i /tmp/kasmvnc.deb || apt-get install -f -y \
+    && rm /tmp/kasmvnc.deb
 
 RUN echo -e "rootroot\nrootroot\n" | kasmvncpasswd -u root -w
 
