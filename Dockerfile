@@ -12,8 +12,6 @@ RUN curl -sL -o /tmp/kasmvnc.deb "https://github.com/kasmtech/KasmVNC/releases/d
     && dpkg -i /tmp/kasmvnc.deb || (apt-get update && apt-get install -f -y) \
     && rm /tmp/kasmvnc.deb
 
-RUN echo -e "rootroot\nrootroot\n" | kasmvncpasswd -u root -w || true
-
 RUN mkdir -p /root/.vnc && \
     echo '#!/bin/sh\nexec xfce4-session' > /root/.vnc/xstartup && \
     chmod +x /root/.vnc/xstartup && \
@@ -26,7 +24,17 @@ RUN echo 'server {\n    listen 8080;\n    server_name _;\n    location / {\n    
     rm -f /etc/nginx/sites-enabled/default && \
     ln -sf /etc/nginx/sites-available/kasmvnc /etc/nginx/sites-enabled/kasmvnc
 
-RUN echo '#!/bin/bash\nrm -f /tmp/.X*-lock /tmp/.X11-unix/X* 2>/dev/null\nprintf "2\n" | kasmvncserver :1 -geometry 1280x800 -depth 24 -websocketPort 8444 &\nsleep 5\nnginx\nwait' > /start.sh && chmod +x /start.sh
+RUN echo '#!/bin/bash\n\
+rm -f /tmp/.X*-lock /tmp/.X11-unix/X* 2>/dev/null\n\
+echo -e "rootroot\\nrootroot\\n" | kasmvncpasswd -u root -w 2>/dev/null\n\
+nginx\n\
+while true; do\n\
+  if ! kasmvncserver -list 2>/dev/null | grep -q ":1"; then\n\
+    rm -f /tmp/.X1-lock /tmp/.X11-unix/X1 2>/dev/null\n\
+    printf "2\\n" | kasmvncserver :1 -geometry 1280x800 -depth 24 -websocketPort 8444\n\
+  fi\n\
+  sleep 5\n\
+done' > /start.sh && chmod +x /start.sh
 
 EXPOSE 8080
 CMD ["/start.sh"]
