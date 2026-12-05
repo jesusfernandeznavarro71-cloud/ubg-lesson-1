@@ -1,0 +1,29 @@
+# Fly.io config (free-ish allowance). Deploy with:  fly launch --no-deploy  (then)  fly deploy
+# Docs: https://fly.io/docs/reference/configuration/
+app = "free-discord-bot"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3000"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = false   # keep awake on free allowance
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "connections"
+    hard_limit = 25
+    soft_limit = 20
+
+# Secrets (token, client id) are NOT stored here — set them with:
+#   fly secrets set DISCORD_TOKEN=... CLIENT_ID=...
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

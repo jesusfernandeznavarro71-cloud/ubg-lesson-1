@@ -1,0 +1,19 @@
+# Replit config. Import this repo into replit.com, add Secrets
+# (DISCORD_TOKEN, CLIENT_ID), then click Run.
+# Docs: https://docs.replit.com/replit-workspace/configuring-repl
+run = "npm run deploy-commands && npm start"
+entrypoint = "src/index.js"
+
+[env]
+NODE_ENV = "production"
+
+[nix]
+channel = "stable-23_05"
+
+[deployment]
+run = ["sh", "-c", "npm run deploy-commands && npm start"]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 3000
+externalPort = 80

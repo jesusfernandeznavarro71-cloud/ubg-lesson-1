@@ -1,0 +1,25 @@
+# Render.com "Blueprint" spec — free web service.
+# 1. Push this repo to GitHub.
+# 2. In Render: New -> Blueprint -> pick this repo.
+# 3. Set DISCORD_TOKEN and CLIENT_ID in the dashboard (or via render env).
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: free-discord-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/index.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DISCORD_TOKEN
+        sync: false # set in dashboard; never commit secrets
+      - key: CLIENT_ID
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: DISABLE_KEEPALIVE
+        value: "false"
